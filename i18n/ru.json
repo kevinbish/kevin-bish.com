@@ -267,7 +267,17 @@
   "// loading the signal log…": "// загрузка журнала сигнала…",
   "Files &amp; Documents": "Файлы и документы",
   "// the evidence locker": "// хранилище улик",
-  "Papers, slides and reference documents, free to read and download. Everything in the locker is public.": "Статьи, презентации и справочные документы, которые можно свободно читать и скачивать. Всё, что здесь хранится, открыто для всех."
+  "Papers, slides and reference documents, free to read and download. Everything in the locker is public.": "Статьи, презентации и справочные документы, которые можно свободно читать и скачивать. Всё, что здесь хранится, открыто для всех.",
+  "Travel map: see every country visited": "Карта путешествий: все посещённые страны",
+  "Travel Map": "Карта путешествий",
+  "// places the signal has reached": "// куда дошёл сигнал",
+  "Every country I have been to so far, lit like the signal. Hover or tap one for the years.": "Все страны, где я уже побывал, освещены, как сигнал. Наведите курсор или коснитесь страны, чтобы увидеть годы.",
+  "Region": "Регион",
+  "// drawing the map…": "// рисуем карту…",
+  "visited": "посещено",
+  "home": "дом",
+  "not yet": "пока нет",
+  "// countries and years from my Instagram story highlights; the years are when the stories were posted.": "// страны и годы взяты из закреплённых историй в моём Instagram; годы указывают, когда истории были опубликованы."
  },
  "js": {
   "LOCATION CODES": "КОДЫ МЕСТ",
@@ -390,6 +400,13 @@
   "// no files match. try another search.": "// ничего не найдено. попробуйте другой запрос.",
   "{0} files · {1}": "файлов: {0} · {1}",
   "// last upload: {0}": "// последняя загрузка: {0}",
-  "Download {0}": "Скачать {0}"
+  "Download {0}": "Скачать {0}",
+  "{0} countries · {1} continents": "стран: {0} · континентов: {1}",
+  "// {0} countries · {1} continents": "// стран: {0} · континентов: {1}",
+  "// of 193 UN Member States": "// из 193 государств — членов ООН",
+  "World map with {0} visited countries highlighted": "Карта мира: выделено посещённых стран — {0}",
+  "// not yet": "// пока нет",
+  "// the map could not load. The list below still works.": "// карта не загрузилась. Список ниже по-прежнему работает.",
+  "home base": "основная база"
  }
 }

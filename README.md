@@ -17,6 +17,9 @@ favicon.svg         {KB} tab icon
 fonts/              self-hosted Open Sans, Fira Code and Bebas Neue (latin WOFF2) + LICENSES.md
 scripts/build.py    regenerates llms-full.txt, sitemap.xml, parts of the JSON-LD, the Files & Documents list and the language pages
 scripts/locker.py   builds the Files & Documents list from files/
+scripts/travel.py   writes the Travel Map stats and country list from data/travel.json
+data/travel.json    the countries on the Travel Map and the mini map
+images/world.svg    world outline used by both maps
 files/              public files for the Files & Documents section (see files/README.md)
 robots.txt          lets search engines and AI crawlers in; points to the sitemap
 sitemap.xml         the page URL for search engines
@@ -97,6 +100,15 @@ Anything in `files/` is listed in the **Files & Documents** section and can be d
 Descriptions and extra files from elsewhere in the repo go in `files/locker.json`; `files/README.md` has the steps.
 The Action also rebuilds after any other push to `main`, so edits made on GitHub's website stay in sync.
 If it fails with a permissions error, set **Settings → Actions → General → Workflow permissions** to *Read and write*.
+
+## Travel Map
+
+The **Travel Map** section and the mini map above the Spotify card both come from `data/travel.json`: one line per
+country with its ISO code, name, first and last year, region (`eu`, `as`, `af`, `na`, `sa`, `oc`) and an optional
+`home` label. Edit it on GitHub (or locally, then run `python3 scripts/build.py`) and the Update locker Action rebuilds
+the page. `scripts/travel.py` writes the stats and the country list into the page so they work without JavaScript; the
+map is `images/world.svg` (Natural Earth 1:110m outlines, public domain, via the world-atlas package), coloured by
+`js/main.js`. Countries too small for the outline (Barbados, Monaco, Malta, Singapore and the like) appear as glowing dots.
 
 ## Bat cursor and GitHub activity
 

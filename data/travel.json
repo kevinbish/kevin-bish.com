@@ -1,0 +1,32 @@
+{
+  "_how": "One line per country. code = ISO 3166-1 two-letter code, from/to = first and last year, region = eu, as, af, na, sa or oc, home = optional label. After an edit on GitHub the Update locker action rebuilds the site.",
+  "countries": [
+    {"code": "AL", "name": "Albania", "from": 2024, "to": 2024, "region": "eu"},
+    {"code": "AZ", "name": "Azerbaijan", "from": 2026, "to": 2026, "region": "as"},
+    {"code": "BB", "name": "Barbados", "from": 2024, "to": 2025, "region": "na", "home": "home"},
+    {"code": "BE", "name": "Belgium", "from": 2025, "to": 2025, "region": "eu"},
+    {"code": "CN", "name": "China", "from": 2024, "to": 2024, "region": "as"},
+    {"code": "EC", "name": "Ecuador", "from": 2025, "to": 2025, "region": "sa"},
+    {"code": "FR", "name": "France", "from": 2022, "to": 2026, "region": "eu"},
+    {"code": "DE", "name": "Germany", "from": 2024, "to": 2024, "region": "eu"},
+    {"code": "GR", "name": "Greece", "from": 2023, "to": 2023, "region": "eu"},
+    {"code": "IN", "name": "India", "from": 2023, "to": 2023, "region": "as"},
+    {"code": "IL", "name": "Israel", "from": 2023, "to": 2023, "region": "as"},
+    {"code": "IT", "name": "Italy", "from": 2022, "to": 2024, "region": "eu"},
+    {"code": "JP", "name": "Japan", "from": 2024, "to": 2024, "region": "as"},
+    {"code": "MC", "name": "Monaco", "from": 2026, "to": 2026, "region": "eu"},
+    {"code": "NG", "name": "Nigeria", "from": 2026, "to": 2026, "region": "af"},
+    {"code": "MK", "name": "North Macedonia", "from": 2024, "to": 2024, "region": "eu"},
+    {"code": "PA", "name": "Panama", "from": 2025, "to": 2025, "region": "na"},
+    {"code": "PT", "name": "Portugal", "from": 2022, "to": 2024, "region": "eu"},
+    {"code": "SN", "name": "Senegal", "from": 2025, "to": 2025, "region": "af"},
+    {"code": "RS", "name": "Serbia", "from": 2024, "to": 2024, "region": "eu"},
+    {"code": "KR", "name": "South Korea", "from": 2024, "to": 2024, "region": "as"},
+    {"code": "ES", "name": "Spain", "from": 2023, "to": 2023, "region": "eu"},
+    {"code": "CH", "name": "Switzerland", "from": 2021, "to": 2025, "region": "eu", "home": "home base"},
+    {"code": "TN", "name": "Tunisia", "from": 2026, "to": 2026, "region": "af"},
+    {"code": "AE", "name": "United Arab Emirates", "from": 2023, "to": 2023, "region": "as"},
+    {"code": "GB", "name": "United Kingdom", "from": 2022, "to": 2022, "region": "eu"},
+    {"code": "US", "name": "United States", "from": 2022, "to": 2026, "region": "na"}
+  ]
+}
