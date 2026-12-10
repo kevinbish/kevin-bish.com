@@ -21,7 +21,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 INLINE_OK = {"a", "b", "i", "em", "strong", "br", "span", "code", "kbd", "small", "time", "sup", "sub", "u", "mark", "abbr", "s"}
 SKIP_TAGS = {"script", "style", "svg", "noscript", "head"}
 UNIT_TAGS = {"p", "li", "h3", "summary", "title", "figcaption"}
-UNIT_CLASSES = {"s", "cm", "in", "now", "date", "meta", "yr", "tagline", "ov", "lede", "tl-txt", "st-k", "top-link", "sig", "disclaimer", "now-x"}
+UNIT_CLASSES = {"s", "cm", "in", "now", "date", "meta", "yr", "tagline", "ov", "lede", "tl-txt", "st-k", "top-link", "sig", "disclaimer", "now-x", "lgt"}
 ATTRS = ("title", "aria-label", "alt", "placeholder")
 META_NAMES = {"description", "twitter:title", "twitter:description", "twitter:image:alt"}
 META_PROPS = {"og:title", "og:description", "og:image:alt"}
@@ -165,9 +165,9 @@ def walk_units(root, visit):
     def rec(n):
         if n.text is not None:
             if n.text.startswith("<!--"):
-                if LANG_START in n.text or HEAD_START in n.text or "locker:start" in n.text:
+                if LANG_START in n.text or HEAD_START in n.text or "locker:start" in n.text or ("travel:" in n.text and ":start" in n.text):
                     in_generated[0] = True
-                elif LANG_END in n.text or HEAD_END in n.text or "locker:end" in n.text:
+                elif LANG_END in n.text or HEAD_END in n.text or "locker:end" in n.text or ("travel:" in n.text and ":end" in n.text):
                     in_generated[0] = False
             return
         if in_generated[0]:

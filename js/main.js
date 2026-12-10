@@ -1,5 +1,6 @@
 (function(){
   const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SCRIPT_URL=document.currentScript&&document.currentScript.src;
   /* ---------- language: window.I18N is written into each translated page by scripts/build.py ---------- */
   const LANG=root.lang||'en', DICT=(window.I18N&&window.I18N.t)||{};
   const LOCALE={en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',ar:'ar-u-nu-latn',zh:'zh-CN',de:'de-DE',pt:'pt-PT'}[LANG]||'en-GB';
@@ -236,7 +237,7 @@
 
   /* ================= TERMINAL ================= */
   const term=$('term'),tOut=$('tOut'),tIn=$('tIn');let hist=[],hi=0,termOpened=false;
-  const SECTIONS=['skills','experience','education','projects','activity','ict','publications','honours','featured','files','additional'];
+  const SECTIONS=['skills','experience','education','projects','activity','ict','publications','honours','featured','files','travel','additional'];
   function line(txt,cls){const d=document.createElement('div');d.className=cls||'o';d.textContent=txt;tOut.appendChild(d);tOut.scrollTop=tOut.scrollHeight;return d;}
   function setTermState(st2){term.classList.toggle('min',st2==='min');term.classList.toggle('max',st2==='max');
     $('tState').textContent=st2==='min'?T('minimised · click to restore'):st2==='max'?T('maximised'):'';
@@ -555,6 +556,73 @@
     group('.fx-tree button',b=>{folder=b.dataset.f;});
     group('.fx-chips button',b=>{type=b.dataset.t;});
     q.addEventListener('input',()=>{term=q.value.trim().toLowerCase();apply();});
+  })();
+
+  /* ---------- Travel Map and mini map: data/travel.json (written into the page by scripts/build.py), map images/world.svg ---------- */
+  (function(){
+    const src=$('travelData');if(!src)return;
+    let DATA=[];try{DATA=JSON.parse(src.textContent);}catch(e){return;}
+    const by={};DATA.forEach(d=>by[d.code]=d);
+    let RN=null;try{RN=new Intl.DisplayNames([LOCALE],{type:'region'});}catch(e){}
+    const nm=c=>{try{return (RN&&RN.of(c))||(by[c]&&by[c].name)||c;}catch(e){return (by[c]&&by[c].name)||c;}};
+    const flag=c=>[...c].map(x=>String.fromCodePoint(0x1F1E6+x.charCodeAt(0)-65)).join('');
+    const yrs=d=>d.from===d.to?String(d.from):d.from+'–'+d.to;
+    const HL={'home':T('home'),'home base':T('home base')};
+    const regions=new Set(DATA.map(d=>d.region)),conts=regions.size;
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    // stats, names and labels in the page language
+    const st=$('tmState');if(st)st.textContent=T('{0} countries · {1} continents',DATA.length,conts);
+    const cap=$('miniCap');if(cap)cap.textContent=T('// {0} countries · {1} continents',DATA.length,conts);
+    const stats=$('tmStats');
+    if(stats&&DATA.length){const last=Math.max(...DATA.map(d=>d.from)),homes=DATA.filter(d=>d.home);
+      const line=(k,v,c)=>'<span class="l"><b class="v">'+k+'</b> = '+v+';'+(c?' <span class="cm">'+esc(c)+'</span>':'')+'</span>';
+      stats.innerHTML=line('countries_visited','<span class="s">'+DATA.length+'</span>',T('// of 193 UN Member States'))+line('continents','<span class="s">'+conts+'</span>')
+        +(homes.length?line('home[]','{'+homes.map(d=>'<span class="s">"'+esc(nm(d.code))+'"</span>').join(', ')+'}'):'')
+        +line('latest','<span class="s">"'+esc(DATA.filter(d=>d.from===last).map(d=>nm(d.code)).join(', '))+'"</span>','// '+last);}
+    const list=$('tmList');
+    if(list){list.querySelectorAll('button').forEach(b=>{b.querySelector('.tn').textContent=nm(b.dataset.c);});
+      [...list.children].sort((a,b)=>nm(a.firstChild.dataset.c).localeCompare(nm(b.firstChild.dataset.c),LOCALE)).forEach(li=>list.appendChild(li));}
+    document.querySelectorAll('.tm-filters button').forEach(b=>{if(b.dataset.k!=='all'&&!regions.has(b.dataset.k))b.hidden=true;});
+    // draw: the same map file feeds both maps
+    function paint(host,big,pre){
+      const svg=host.querySelector('svg'),g=svg.querySelector('g'),pts=JSON.parse(svg.dataset.points||'{}');
+      svg.setAttribute('aria-hidden',big?'false':'true');
+      if(big){svg.setAttribute('role','img');svg.setAttribute('aria-label',T('World map with {0} visited countries highlighted',DATA.length));}
+      const lit=[];
+      DATA.forEach(d=>{let el=svg.querySelector('#'+pre+d.code);
+        if(!el&&pts[d.code]){const [x,y]=pts[d.code];
+          if(d.home)g.insertAdjacentHTML('beforeend','<circle class="ring" cx="'+x+'" cy="'+y+'" r="3"/>');
+          g.insertAdjacentHTML('beforeend','<circle id="'+pre+d.code+'" class="pt" cx="'+x+'" cy="'+y+'" r="'+(big?3.8:5)+'"/>');el=g.lastElementChild;}
+        if(!el)return;el.classList.add('vis');if(d.home)el.classList.add('home');el.dataset.k=d.region;lit.push(el);});
+      return {svg,lit};}
+    const big=$('tmMap'),mini=$('miniSvg');
+    const url=new URL('../images/world.svg',SCRIPT_URL||location.href).href;
+    fetch(url).then(r=>r.ok?r.text():Promise.reject()).then(txt=>{
+      if(mini){mini.insertAdjacentHTML('beforeend',txt.replace(/id="c-/g,'id="m-'));paint(mini,false,'m-');}
+      if(!big)return;
+      $('tmMsg').remove();big.insertAdjacentHTML('beforeend',txt);
+      const {svg,lit}=paint(big,true,'c-'),tip=$('tmTip');
+      if(!reduce&&'IntersectionObserver' in window){
+        lit.sort((a,b)=>by[a.id.slice(2)].from-by[b.id.slice(2)].from);lit.forEach(el=>el.classList.add('pre'));
+        const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();lit.forEach((el,i)=>setTimeout(()=>el.classList.remove('pre'),150+i*70));},{threshold:.3});io.observe(big);}
+      function show(el){const c=el.id.slice(2),d=by[c];const name=(c.length===2&&nm(c))||el.dataset.n||c;
+        tip.textContent='';const b=document.createElement('b');b.textContent=(d?flag(c)+' ':'')+name;const s=document.createElement('span');
+        if(d)s.textContent='// '+(d.home?(HL[d.home]||d.home)+' · ':'')+yrs(d);else{s.className='cm';s.textContent=T('// not yet');}
+        tip.append(b,s);tip.hidden=false;const r=el.getBoundingClientRect(),bb=big.getBoundingClientRect();
+        tip.style.left=Math.max(4,Math.min(bb.width-tip.offsetWidth-4,r.left-bb.left+r.width/2-tip.offsetWidth/2))+'px';
+        tip.style.top=Math.max(4,r.top-bb.top-tip.offsetHeight-8)+'px';}
+      svg.addEventListener('mouseover',e=>{const el=e.target.closest('path,circle.pt');if(el)show(el);});
+      svg.addEventListener('click',e=>{const el=e.target.closest('path,circle.pt');if(el)show(el);});
+      svg.addEventListener('mouseleave',()=>{tip.hidden=true;});
+      if(list)list.querySelectorAll('button').forEach(b=>{const el=svg.querySelector('#c-'+b.dataset.c);
+        const on=()=>{document.querySelectorAll('.tm .on').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(el){el.classList.add('on');show(el);}};
+        const off=()=>{b.classList.remove('on');if(el)el.classList.remove('on');tip.hidden=true;};
+        b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('click',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off);});
+      document.querySelectorAll('.tm-filters button').forEach(b=>b.addEventListener('click',()=>{
+        document.querySelectorAll('.tm-filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;
+        svg.querySelectorAll('.vis').forEach(el=>el.classList.toggle('dim',k!=='all'&&el.dataset.k!==k));
+        if(list)list.querySelectorAll('li').forEach(li=>{li.hidden=k!=='all'&&li.dataset.k!==k;});}));
+    }).catch(()=>{const m=$('tmMsg');if(m)m.textContent=T('// the map could not load. The list below still works.');if(mini)mini.closest('.mini').hidden=true;});
   })();
 
   /* ---------- language menu: close on outside click or Escape ---------- */

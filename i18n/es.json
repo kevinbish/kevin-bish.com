@@ -267,7 +267,17 @@
   "// loading the signal log…": "// cargando el registro de la señal…",
   "Files &amp; Documents": "Archivos y documentos",
   "// the evidence locker": "// el depósito de pruebas",
-  "Papers, slides and reference documents, free to read and download. Everything in the locker is public.": "Artículos, presentaciones y documentos de referencia, para leer y descargar libremente. Todo lo que hay aquí es público."
+  "Papers, slides and reference documents, free to read and download. Everything in the locker is public.": "Artículos, presentaciones y documentos de referencia, para leer y descargar libremente. Todo lo que hay aquí es público.",
+  "Travel map: see every country visited": "Mapa de viajes: ver todos los países visitados",
+  "Travel Map": "Mapa de viajes",
+  "// places the signal has reached": "// los lugares a los que ha llegado la señal",
+  "Every country I have been to so far, lit like the signal. Hover or tap one for the years.": "Todos los países en los que he estado hasta ahora, iluminados como la señal. Pasa el cursor o toca uno para ver los años.",
+  "Region": "Región",
+  "// drawing the map…": "// dibujando el mapa…",
+  "visited": "visitado",
+  "home": "hogar",
+  "not yet": "todavía no",
+  "// countries and years from my Instagram story highlights; the years are when the stories were posted.": "// países y años sacados de mis historias destacadas de Instagram; los años son los de publicación de las historias."
  },
  "js": {
   "LOCATION CODES": "CÓDIGOS DE LUGARES",
@@ -390,6 +400,13 @@
   "// no files match. try another search.": "// ningún archivo coincide. prueba otra búsqueda.",
   "{0} files · {1}": "{0} archivos · {1}",
   "// last upload: {0}": "// última subida: {0}",
-  "Download {0}": "Descargar {0}"
+  "Download {0}": "Descargar {0}",
+  "{0} countries · {1} continents": "{0} países · {1} continentes",
+  "// {0} countries · {1} continents": "// {0} países · {1} continentes",
+  "// of 193 UN Member States": "// de 193 Estados miembros de la ONU",
+  "World map with {0} visited countries highlighted": "Mapa del mundo con {0} países visitados destacados",
+  "// not yet": "// todavía no",
+  "// the map could not load. The list below still works.": "// no se pudo cargar el mapa. La lista de abajo sigue funcionando.",
+  "home base": "base"
  }
 }
