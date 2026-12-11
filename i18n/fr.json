@@ -407,6 +407,8 @@
   "World map with {0} visited countries highlighted": "Carte du monde avec {0} pays visités mis en évidence",
   "// not yet": "// pas encore",
   "// the map could not load. The list below still works.": "// la carte n’a pas pu se charger. La liste ci-dessous fonctionne toujours.",
-  "home base": "port d’attache"
+  "home base": "port d’attache",
+  "Pause the flight": "Mettre le vol en pause",
+  "Resume the flight": "Reprendre le vol"
  }
 }

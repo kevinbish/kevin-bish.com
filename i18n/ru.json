@@ -407,6 +407,8 @@
   "World map with {0} visited countries highlighted": "Карта мира: выделено посещённых стран — {0}",
   "// not yet": "// пока нет",
   "// the map could not load. The list below still works.": "// карта не загрузилась. Список ниже по-прежнему работает.",
-  "home base": "основная база"
+  "home base": "основная база",
+  "Pause the flight": "Приостановить полёт",
+  "Resume the flight": "Продолжить полёт"
  }
 }
