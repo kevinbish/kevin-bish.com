@@ -109,6 +109,9 @@ country with its ISO code, name, first and last year, region (`eu`, `as`, `af`, 
 the page. `scripts/travel.py` writes the stats and the country list into the page so they work without JavaScript; the
 map is `images/world.svg` (Natural Earth 1:110m outlines, public domain, via the world-atlas package), coloured by
 `js/main.js`. Countries too small for the outline (Barbados, Monaco, Malta, Singapore and the like) appear as glowing dots.
+A bat-jet flies between the countries in the order first visited (following the region filter), with an `autopilot` button to
+pause it; it is switched off for visitors who ask for reduced motion and stops while the map is off screen. Each country's
+landing point is the centre of its largest land area, stored in `images/world.svg` (`data-centers`).
 
 ## Bat cursor and GitHub activity
 

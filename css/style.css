@@ -614,3 +614,27 @@ html.cur-on:not(.cur-text),html.cur-on:not(.cur-text) *{cursor:none!important}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.mini{background:var(--panel)}}
 @media (prefers-reduced-motion:reduce){.tm-beam{display:none}.tm-map circle.ring,.mini-map circle.ring{animation:none}}
 @media print{.mini,.tm-filters,.tm-map,.tm-legend{display:none!important}}
+/* Travel Map: the bat-jet flight (js/main.js); no CSS filters on moving parts, so it stays smooth on phones */
+.tm-map .fly{pointer-events:none}
+.tm-map .trail,.tm-map .trail-w{fill:none;stroke-linecap:round;transition:opacity .9s}
+.tm-map .trail-w{stroke:rgba(255,226,140,.25);stroke-width:7}
+.tm-map .trail{stroke:#ffe28c;stroke-width:2}
+.tm-map .fade{opacity:0}
+.tm-map .jet .body{fill:#141414;stroke:#ffe28c;stroke-width:1.1;stroke-linejoin:round}
+.tm-map .jet .flame{fill:#ffb03a;animation:flame .12s steps(2) infinite alternate}
+@keyframes flame{to{opacity:.35}}
+.tm-map .land{fill:none;stroke:#ffe28c;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+.tm-map .land.ping{animation:ping 1.2s ease-out}
+.tm-map .arrive{fill:var(--sig-hi)}
+.tm-map .parked .jet .flame{display:none}
+:root[data-theme="light"] .tm-map .jet .body{fill:#1b1b1b;stroke:#c27a00}
+:root[data-theme="light"] .tm-map .trail{stroke:#c27a00}
+:root[data-theme="light"] .tm-map .trail-w{stroke:rgba(194,122,0,.2)}
+:root[data-theme="light"] .tm-map .land{stroke:#c27a00}
+.tm-hud{position:absolute;left:16px;bottom:8px;z-index:2;padding:3px 8px;font-size:12px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--rule);pointer-events:none;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.tm-hud:empty{display:none}
+.tm-fly{font:500 12px var(--mono);padding:4px 9px;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer}
+.tm-fly[aria-pressed="true"]{border-color:#ffe28c;color:var(--fg)}
+.tm-legend .tm-fly{margin-left:auto}
+.tm-legend .tm-fly + .go{margin-left:0}
+@media (max-width:560px){.tm-hud{position:static;display:block;width:max-content;max-width:100%;margin:4px 0 8px;font-size:11px}}
